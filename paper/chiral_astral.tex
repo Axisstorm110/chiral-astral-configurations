@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+% One counter for all numbered results, as in the reference format
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\re}{\operatorname{Re}}
+
+\begin{document}
+
+% ---------------- Title page ----------------
+\begin{titlepage}
+\vspace*{2.2cm}
+\begin{center}
+{\large Tangents at roots of unity and the nonexistence of chiral astral\\[3pt]
+$k$-configurations for every odd $k\ge 5$, settling the cyclic case of\\[3pt]
+Gr\"unbaum's conjecture on astral $5$-configurations\par}
+\vspace{0.9cm}
+{\normalsize Syed Hamzah Rizvi\par}
+\vspace{0.3em}
+{\small West Lafayette, Indiana, USA\par}
+\end{center}
+\end{titlepage}
+
+% ---------------- Abstract page ----------------
+\thispagestyle{empty}
+\begin{center}
+\textbf{Abstract}
+\end{center}
+
+A geometric $(n_k)$ configuration is a set of $n$ points and $n$ straight lines in the Euclidean plane such that every point lies on exactly $k$ of the lines and every line contains exactly $k$ of the points. Under its group of symmetries such a configuration splits into orbits of points and of lines, and it has at least $\lfloor (k+1)/2\rfloor$ orbits of each kind. Configurations attaining this minimum are called astral. Astral $3$- and $4$-configurations exist in abundance, the astral $4$-configurations have been classified, and Berman classified the astral configurations whose incidence numbers are all even. For $k=5$, Gr\"unbaum conjectured that no astral configurations exist. Berman and Bokowski reduced configurations with dihedral symmetry to two structural types and excluded them for $n<3000$ and $n\le 120$ respectively, while they wrote that their tools seem inapplicable to configurations with purely rotational, or chiral, symmetry.
+
+We settle the chiral case, and we do so for every odd $k\ge 5$. We prove that no geometric $(n_k)$ configuration with odd $k\ge 5$ admits a group of rotations having only $(k+1)/2$ orbits on the points and on the lines. In particular there are no chiral astral $k$-configurations for any odd $k\ge 5$, so Gr\"unbaum's conjecture holds for every astral $5$-configuration with cyclic symmetry, for all $n$; only the dihedral case remains open beyond the bounds of Berman and Bokowski. The argument is short and elementary. Placing the centre of rotation at the origin of $\CC$, incidences between a point orbit and a line orbit become tangency conditions for the unit circle at $m$-th roots of unity. A point lies on at most two tangents, which forces a rigid incidence pattern, and a single tangency at a root of unity in a direction that is a multiple of $\pi/m$ always forces a second one. Consequently the pairs of orbits that meet once lie on the unit circle while those that meet twice lie strictly outside it, and a rank one identity among these numbers yields a contradiction. The argument fails exactly for $k=3$, where chiral astral configurations do exist.
+
+We also report computations that agree with the theorem. An exhaustive search over all rotation orders $7\le m\le 54$ finds no chiral astral $5$-configuration; every step of the proof was checked on all of the roughly $2.9$ million candidate configurations with $7\le m\le 30$; the same search recovers astral $4$-configurations where they exist; and a numerical search that uses none of our lemmas finds no solution among $27{,}288$ random incidence structures.
+
+
+\medskip\noindent\textbf{Keywords:} Gr\"unbaum's conjecture, geometric configurations, astral configurations, chiral symmetry, roots of unity.
+
+\smallskip\noindent\textbf{Mathematics Subject Classification (2020):} 51A20, 05B30, 52C30.
+\newpage
+\setcounter{page}{1}
+
+% ---------------- Introduction ----------------
+\section{Introduction}
+
+A \emph{geometric $(n_k)$ configuration} is a set $\mathcal P$ of $n$ points and a set $\mathcal L$ of $n$ straight lines in the Euclidean plane such that every point of $\mathcal P$ lies on exactly $k$ lines of $\mathcal L$ and every line of $\mathcal L$ contains exactly $k$ points of $\mathcal P$. The systematic study of $(n_k)$ configurations goes back to the nineteenth century; the monograph of Gr\"unbaum \cite{Gr09} and the book of Pisanski and Servatius \cite{PS13} give the history and the state of the art. For $k=4$ the existence question has recently been completed \cite{Lu26}, and for $k\ge 5$ it is wide open; for $k=5$ the chiral configurations of Berman and Ng have as few as $48$ points \cite{BN10}, and geometric $(n_5)$ configurations are known to exist for every $n\ge 166$ \cite{BGP22}.
+
+Highly symmetric configurations have been the main source of examples. The symmetry group of a configuration is finite and fixes a point, so it is cyclic or dihedral, and its orbits of points lie on circles about that point. A line therefore contains at most two points of each point orbit, and a point other than the centre lies on at most two lines of each line orbit, since the lines of one orbit either pass through the centre or are tangent to one circle about it. Hence a $k$-configuration has at least $\lceil k/2\rceil = \lfloor (k+1)/2\rfloor$ orbits of points and of lines.
+
+\begin{definition}
+A $k$-configuration is \emph{astral} if it has exactly $\lfloor (k+1)/2\rfloor$ orbits of points and exactly $\lfloor (k+1)/2\rfloor$ orbits of lines under the rotations and reflections of the plane that preserve it \cite{BN10,Gr09}. It is \emph{chiral} if its symmetry group contains no reflection, that is, if the group is cyclic.
+\end{definition}
+
+Astral $3$- and $4$-configurations are plentiful, and the astral $4$-configurations were classified by Berman \cite{B01}, confirming a conjecture of Gr\"unbaum. Berman completed the classification of astral configurations in which all incidence numbers are even \cite{B04}, showing in particular that there are no astral $(n_6)$ configurations, and obtained further results for odd incidence numbers \cite{B06}. Gr\"unbaum conjectured that there are no astral $5$-configurations in the Euclidean plane \cite[Conjecture~4.1.1]{Gr09}; see also \cite[Conjecture~1]{B06} and \cite{BN10}. The restriction to the Euclidean plane matters: in the extended plane, where points at infinity are allowed, Gr\"unbaum exhibited a $(60_5)$ configuration that is astral \cite[Section~4.1]{Gr09}, \cite[Section~4.2]{BGP22}. All configurations in this paper lie in the Euclidean plane. For configurations with dihedral symmetry, Berman and Bokowski \cite{BB08} showed that only two structural types are possible and, with the help of computer searches, that one of them does not occur for $n<3000$ \cite[Theorem~9]{BB08} and the other does not occur for $n\le 120$ \cite[Theorem~11]{BB08}; the general dihedral case remains open. For configurations with only cyclic symmetry they wrote that ``it is likely that these do not exist, either, but the tools developed in this paper seem inapplicable'' \cite{BB08}, and Berman and Ng \cite{BN10} later called this case ``still unsettled but is highly unlikely.'' Later work constructed many further configurations with chiral symmetry, including highly incident ones \cite{BF13} and chiral astral $3$-configurations \cite{BDFPZ20}, but to our knowledge no subsequent paper has settled the existence of chiral astral $5$-configurations. The configurations constructed in \cite{BN10} are not astral: they have chiral symmetry but four orbits of points and of lines, one more than an astral $5$-configuration, and that paper constructs them precisely because astral ones were not known. Our result therefore does not overlap with \cite{BN10}; it answers the question about three orbits that \cite{BN10} leaves open, and it shows that four orbits, as in the configurations of \cite{BN10}, is the least possible number for a $5$-configuration with only rotational symmetry.
+
+We settle it, for every odd $k\ge 5$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge 5$ be odd. There is no geometric $(n_k)$ configuration admitting a finite group $\Gamma$ of rotations about a point $O$ such that $\Gamma$ has exactly $(k+1)/2$ orbits on the points and exactly $(k+1)/2$ orbits on the lines.
+\end{theorem}
+
+Theorem~\ref{thm:main} makes no assumption about reflections, so it applies to the full symmetry group of a chiral configuration as well as to the rotation subgroup of any configuration.
+
+\begin{corollary}\label{cor:chiral}
+For odd $k\ge 5$ there are no chiral astral $k$-configurations.
+\end{corollary}
+
+\begin{corollary}\label{cor:grunbaum}
+Every astral $5$-configuration, if one exists, has dihedral symmetry; by \cite{BB08} it then has at least $121$ points.
+\end{corollary}
+
+\begin{proof}
+The symmetry group of an astral $5$-configuration is cyclic or dihedral, and the cyclic case is excluded by Corollary~\ref{cor:chiral}. The bound in the dihedral case is the combination of the two bounds of Berman and Bokowski, $n<3000$ for one structural type \cite[Theorem~9]{BB08} and $n\le 120$ for the other \cite[Theorem~11]{BB08}.
+\end{proof}
+
+Thus Gr\"unbaum's conjecture is now reduced to the dihedral case with $n\ge 121$.
+
+For $k=3$ the conclusion of Theorem~\ref{thm:main} is false, since chiral astral $3$-configurations exist \cite{BDFPZ20}, and the argument breaks down precisely there (Remark~\ref{rem:k3}). For even $k$ every point orbit meets every line orbit twice and the argument gives no information, as it must, since astral $4$-configurations exist.
+
+The idea of the proof is as follows. We place $O$ at the origin of $\CC$. A point of one orbit then lies on a line of another orbit exactly when a certain complex number lies on a tangent of the unit circle at an $m$-th root of unity, where $m=|\Gamma|$ (Lemma~\ref{lem:tangent}). Since a point lies on at most two tangents of a circle, the incidences follow a rigid pattern (Lemma~\ref{lem:pattern}). A single tangency at a root of unity, for a number whose argument is a multiple of $\pi/m$, always forces a second one unless the number lies on the unit circle (Lemma~\ref{lem:key}). As a result the pairs of orbits that meet once lie on the unit circle, the pairs that meet twice lie strictly outside it, and these numbers form a matrix of rank one, which is impossible.
+
+The paper is organized as follows. Section~\ref{sec:setup} reduces the problem to the complex numbers $z_{it}$ and determines the incidence pattern, Section~\ref{sec:tangents} proves two facts about tangents at roots of unity, and Section~\ref{sec:proof} proves Theorem~\ref{thm:main}. Section~\ref{sec:comp} describes computations that agree with the theorem.
+
+% ---------------- Setup ----------------
+\section{Reduction to tangents of the unit circle}\label{sec:setup}
+
+Let $\mathcal C = (\mathcal P,\mathcal L)$ be a geometric $(n_k)$ configuration with $k = 2j+1$, $j\ge 2$, and let $\Gamma$ be a group of rotations as in Theorem~\ref{thm:main}. We identify the plane with $\CC$, put $O=0$, write $m=|\Gamma|$ and $\omega = e^{2\pi i/m}$, so that $\Gamma$ consists of the maps $w\mapsto \omega^a w$, and write $s = j+1 = (k+1)/2$ for the number of orbits. We use the elementary bound $n\ge k^2-k+1$: a point lies on $k$ lines, each containing $k-1$ further points, and these are distinct because two points share at most one line.
+
+\begin{lemma}\label{lem:smallm}
+The order of $\Gamma$ satisfies $m\ge 2(k^2-k+1)/(k+1)$. In particular $m\ge 7$ for every odd $k\ge 5$.
+\end{lemma}
+
+\begin{proof}
+Each of the $s=(k+1)/2$ point orbits has at most $m$ elements, so $k^2-k+1\le n\le sm$. Since $2(k^2-k+1)/(k+1) = 2k-4+6/(k+1) > 2k-4\ge 6$, we get $m\ge 7$.
+\end{proof}
+
+In particular the trivial group ($m=1$) and the group of order two generated by a half turn ($m=2$) never occur. We use this in Lemma~\ref{lem:orbits}, where these two orders are exactly the ones that would allow $O$ to be a point of the configuration.
+
+\begin{lemma}\label{lem:orbits}
+Every orbit of points and every orbit of lines has exactly $m$ elements. In particular $O\notin\mathcal P$, $n = sm$, and if $m$ is even then no line of $\mathcal L$ passes through $O$.
+\end{lemma}
+
+\begin{proof}
+A point other than $O$ has trivial stabilizer in $\Gamma$, so its orbit has $m$ elements. A line not through $O$ also has trivial stabilizer. A line through $O$ is fixed by the half turn when $m$ is even and by no nontrivial element of $\Gamma$ when $m$ is odd, so its orbit has $m/2$ or $m$ elements respectively.
+
+Suppose that $O\in\mathcal P$. Then $\{O\}$ is a point orbit and the remaining $s-1$ point orbits have $m$ elements each, so $n = 1+(s-1)m$. The $k$ lines through $O$ form whole line orbits. If $m$ is odd, all line orbits have $m$ elements, so $n = sm$, which together with $n = 1+(s-1)m$ gives $m=1$. If $m$ is even, let $t\ge1$ be the number of line orbits through $O$; then $n = tm/2 + (s-t)m = 1 + (s-1)m$, so $m(1-t/2)=1$, which forces $t=1$ and $m=2$. Both conclusions contradict Lemma~\ref{lem:smallm}.
+
+Hence all $s$ point orbits have $m$ elements and $n=sm$. The $s$ line orbits have sizes $m$ or $m/2$ and total $sm$, so all have size $m$, and when $m$ is even this excludes lines through $O$.
+\end{proof}
+
+By Lemma~\ref{lem:orbits} the point orbits can be written $\{p_i\omega^a : a\in\ZZ_m\}$ for $i=1,\dots,s$, with $p_i\ne0$.
+
+\begin{lemma}\label{lem:diameters}
+No line of $\mathcal L$ passes through $O$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:orbits} we may assume that $m$ is odd. Let $\ell$ be a line through $O$ with direction $e^{i\psi}$. The point $p_i\omega^a$ lies on the line $\omega^b\ell$ exactly when $p_i\omega^{a-b}e^{-i\psi}$ is real, that is, when $2\pi(a-b)/m\equiv \psi-\arg p_i \pmod\pi$. Since $m$ is odd, the map $d\mapsto 2\pi d/m \bmod \pi$ is injective on $\ZZ_m$, so for each $i$ at most one value of $a-b$ occurs. Thus $\ell$ contains at most one point of each of the $s$ point orbits, so at most $s<k$ points in all, a contradiction.
+\end{proof}
+
+Every line of $\mathcal L$ is therefore of the form $\{w : \re(\bar u w)=1\}$ for a unique $u\in\CC\setminus\{0\}$, and we write the line orbits as the lines with parameters $u_t\omega^b$, $t=1,\dots,s$, $b\in\ZZ_m$. Put
+\[
+z_{it} = p_i\,\bar u_t \qquad (1\le i,t\le s).
+\]
+The matrix $Z=(z_{it})$ has rank one, and this is what drives the argument.
+
+\begin{lemma}\label{lem:tangent}
+The point $p_i\omega^a$ lies on the line with parameter $u_t\omega^b$ if and only if $\re\big(z_{it}\,\omega^{a-b}\big) = 1$, that is, if and only if $z_{it}$ lies on the tangent of the unit circle at $\omega^{-(a-b)}$.
+\end{lemma}
+
+\begin{proof}
+The incidence condition is $\re\big(\overline{u_t\omega^b}\,p_i\omega^a\big)=1$, which is the stated equation, and for $|\zeta|=1$ the set $\{z:\re(z\zeta)=1\}$ is the tangent of the unit circle at $\bar\zeta$.
+\end{proof}
+
+For each pair $(i,t)$ let $\mu_{it}$ be the number of $d\in\ZZ_m$ with $\re(z_{it}\omega^d)=1$. By Lemma~\ref{lem:tangent}, $\mu_{it}$ is both the number of lines of orbit $t$ through a point of orbit $i$ and the number of points of orbit $i$ on a line of orbit $t$, so
+\begin{equation}\label{eq:sums}
+\sum_{t=1}^{s}\mu_{it} = k\quad\text{and}\quad\sum_{i=1}^{s}\mu_{it} = k\qquad\text{for all } i,t.
+\end{equation}
+
+\begin{lemma}\label{lem:pattern}
+Each $\mu_{it}\le 2$. Consequently there is a permutation $\sigma$ of $\{1,\dots,s\}$ such that $\mu_{i\sigma(i)}=1$ for every $i$ and $\mu_{it}=2$ whenever $t\ne\sigma(i)$.
+\end{lemma}
+
+\begin{proof}
+Distinct $d$ give tangents at distinct points of the unit circle, and a point lies on at most two tangents of a circle, so $\mu_{it}\le2$. The $\mu_{it}$ are nonnegative integers, so each deficit $2-\mu_{it}$ is a nonnegative integer. By \eqref{eq:sums}, for every $i$,
+\[
+\sum_{t=1}^{s}\bigl(2-\mu_{it}\bigr) = 2s-k = 1 .
+\]
+A sum of nonnegative integers equal to $1$ has exactly one term equal to $1$ and all others equal to $0$, so in each row exactly one $\mu_{it}$ equals $1$ and the others equal $2$. The same argument applied to the column sums shows that each column contains exactly one entry equal to $1$, so the entries equal to $1$ form a permutation matrix.
+\end{proof}
+
+% ---------------- Tangents ----------------
+\section{Two facts about tangents at roots of unity}\label{sec:tangents}
+
+\begin{lemma}\label{lem:double}
+Suppose that $\re(z\omega^{d_1})=\re(z\omega^{d_2})=1$ with $d_1\not\equiv d_2\pmod m$. Then
+\[
+z = \frac{2}{\omega^{d_1}+\omega^{d_2}},\qquad |z| = \frac{1}{|\cos(\pi(d_2-d_1)/m)|}>1,
+\]
+and $\arg z$ is an integer multiple of $\pi/m$.
+\end{lemma}
+
+\begin{proof}
+The tangents of the unit circle at distinct points $\alpha,\beta$ meet, if they are not parallel, at $2\alpha\beta/(\alpha+\beta)$. With $\alpha=\omega^{-d_1}$ and $\beta=\omega^{-d_2}$ this is $2/(\omega^{d_1}+\omega^{d_2})$, and the tangents are not parallel because $z$ lies on both. Writing $\omega^{d_1}+\omega^{d_2} = 2\cos(\pi(d_2-d_1)/m)\,e^{i\pi(d_1+d_2)/m}$ gives the modulus and shows that $\arg z\equiv -\pi(d_1+d_2)/m\pmod\pi$. Finally $|\cos(\pi(d_2-d_1)/m)|<1$ because $d_1\not\equiv d_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:key}
+Let $z = re^{i\pi q/m}$ with $r>0$ and $q\in\ZZ$, and suppose that $\re(z\omega^{d})=1$ for some $d\in\ZZ$. Then $\re(z\omega^{d'})=1$ for $d'=-q-d$, and $d'\not\equiv d\pmod m$ unless $r=1$.
+\end{lemma}
+
+\begin{proof}
+We have $\re(z\omega^d)=r\cos(\pi(q+2d)/m)$. Since $q+2d'=-(q+2d)$ and cosine is even, $\re(z\omega^{d'})=\re(z\omega^d)=1$. If $d'\equiv d\pmod m$ then $2(q+2d)\equiv0\pmod{2m}$, so $\pi(q+2d)/m$ is a multiple of $\pi$ and $r\cos(\pi(q+2d)/m)=\pm r$; as this equals $1$, we get $r=1$.
+\end{proof}
+
+Geometrically, a point outside the unit circle lies on two tangents, and the line through the origin and the point bisects the angle between the two points of tangency. When one point of tangency is an $m$-th root of unity and the direction of the point is a multiple of $\pi/m$, the other point of tangency is an $m$-th root of unity as well. Figure~\ref{fig:tangents} shows this for $m=12$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/tangents.pdf}
+\caption{Lemma~\ref{lem:key} for $m=12$. The point $z$ lies on the tangent of the unit circle at the root of unity $\omega^{-d}$, and its direction is $4\pi/m$, a multiple of $\pi/m$. The line from $O$ through $z$ (dashed) bisects the angle between the two points of tangency, so the second point of tangency $\omega^{-d'}$, with $d' = -q-d$, is also an $m$-th root of unity. Hence a pair of orbits meeting once in this way in fact meets twice, unless $|z|=1$. Figure created by the author using Matplotlib.}
+\label{fig:tangents}
+\end{figure}
+
+% ---------------- Proof ----------------
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $\sigma$ be the permutation of Lemma~\ref{lem:pattern}.
+
+\emph{Step 1: pairs meeting twice.} If $t\ne\sigma(i)$ then $\mu_{it}=2$, and Lemma~\ref{lem:double} gives $|z_{it}|>1$ and $\arg z_{it}\in(\pi/m)\ZZ$.
+
+\emph{Step 2: directions of pairs meeting once.} Fix $i$. Since $s\ge3$ we can choose $t\ne\sigma(i)$ and then $l\notin\{i,\sigma^{-1}(t)\}$. The pairs $(i,t)$, $(l,\sigma(i))$ and $(l,t)$ all meet twice, and since $Z$ has rank one,
+\[
+z_{i\sigma(i)} = \frac{z_{it}\,z_{l\sigma(i)}}{z_{lt}}.
+\]
+By Step 1, $\arg z_{i\sigma(i)}\in(\pi/m)\ZZ$.
+
+\emph{Step 3: pairs meeting once lie on the unit circle.} Since $\mu_{i\sigma(i)}=1$ there is exactly one $d$ with $\re(z_{i\sigma(i)}\omega^d)=1$. Write $\arg z_{i\sigma(i)} = \pi q/m$, which is possible by Step 2. By Lemma~\ref{lem:key}, $d'=-q-d$ is a second solution unless $d'\equiv d$, and uniqueness forces $d'\equiv d$. Lemma~\ref{lem:key} then gives $|z_{i\sigma(i)}|=1$.
+
+\emph{Step 4: contradiction.} Let $\rho$ be a permutation of $\{1,\dots,s\}$ without fixed points and put $\tau=\sigma\circ\rho$, so that $\tau(i)\ne\sigma(i)$ for every $i$. Since $z_{it}=p_i\bar u_t$,
+\[
+\prod_{i=1}^{s} z_{i\sigma(i)} = \prod_{i=1}^{s}p_i\prod_{t=1}^{s}\bar u_t = \prod_{i=1}^{s} z_{i\tau(i)}.
+\]
+By Step 3 the left side has modulus $1$, and by Step 1 every factor on the right has modulus greater than $1$. This contradiction proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}\label{rem:k3}
+For $k=3$ there are $s=2$ orbits and Step 2 fails: with two orbits every rank one relation expressing $z_{1\sigma(1)}$ involves $z_{2\sigma(2)}$, so the argument of $z_{1\sigma(1)}$ is not controlled. This is consistent with the existence of chiral astral $3$-configurations \cite{BDFPZ20}. For even $k$, Lemma~\ref{lem:pattern} gives $\mu_{it}=2$ for all pairs, and Steps 2 to 4 have nothing to act on.
+\end{remark}
+
+\begin{remark}
+The proof uses only that the rotations alone have $(k+1)/2$ orbits. In a dihedral astral configuration an orbit of the full group that avoids the mirrors splits into two orbits of the rotation subgroup, so Theorem~\ref{thm:main} does not cover the dihedral case. Extending the present method to the dihedral case, where the rotation subgroup may have up to six orbits on the points and on the lines, would settle Gr\"unbaum's conjecture completely.
+\end{remark}
+
+% ---------------- Computation ----------------
+\section{Computations}\label{sec:comp}
+
+All computations in this section can be reproduced with a Python script that requires only NumPy and is distributed with this paper as the ancillary file \texttt{chiral\_\allowbreak astral\_\allowbreak search.py}; the command for each reported number is given in the script's header.
+
+Independently of the proof we searched by computer for configurations of the kind excluded by Theorem~\ref{thm:main} with $k=5$, so $s=3$. After relabelling, Lemma~\ref{lem:pattern} says that the pairs $(i,i)$ meet once and the other six pairs meet twice. The enumeration for a given $m$ proceeds as follows. Write the offsets of the double pair $(i,t)$ as $d_1$ and $d_1+\delta_{it}$, so that $|z_{it}| = 1/|\cos(\pi\delta_{it}/m)|$ by Lemma~\ref{lem:double}. The rank one identities $z_{11}z_{22}z_{33} = z_{12}z_{23}z_{31} = z_{13}z_{21}z_{32}$, and the requirement that each single pair lie on a tangent at an $m$-th root of unity, give necessary conditions on the six differences $\delta_{it}$ in terms of the numbers $2|\cos(\pi k/m)|$. We list all $6$-tuples $(\delta_{it})$ satisfying them, comparing logarithms with a tolerance of $10^{-7}$ so that no exact solution can be missed. Rotating each orbit separately changes the offsets but not the configuration, so we may take the first offset to be $0$ on five of the six double pairs; the remaining offset runs over $\ZZ_m$. For each such choice we solve for $p_1,p_2,p_3$ and $u_1,u_2,u_3$ along a spanning tree and test the resulting configuration directly for $3m$ distinct points, $3m$ distinct lines and exactly five incidences on each point and on each line. By Lemma~\ref{lem:smallm} only $m\ge 7$ is relevant.
+
+\begin{proposition}
+For every $m$ with $7\le m\le 54$, no configuration passed the test.
+\end{proposition}
+
+We also checked every step of the proof on all $2{,}927{,}232$ candidate configurations produced by this enumeration for $7\le m\le 30$. In every candidate the pairs meeting twice had $|z_{it}|>1$ and exactly two incidences, the pairs meeting once had $\arg z_{ii}\in(\pi/m)\ZZ$, every single incidence occurred with $|z_{ii}|=1$, the rank one identity held, and no candidate had $|z_{ii}|=1$ for all three $i$. Lemma~\ref{lem:key} was checked in all $9{,}022{,}397$ cases with $3\le m\le 300$. To make sure the search detects configurations when they exist, we ran the same program for $k=4$ with two orbits; within $5\le m\le 30$ it finds astral $4$-configurations exactly for $m\in\{12,18,24,30\}$. Finally, a numerical search that uses none of the lemmas above solved the incidence equations by least squares from random starting points for $27{,}288$ random incidence structures with three orbits and $7\le m\le 16$, including multiplicity patterns excluded by Lemma~\ref{lem:pattern}; none had an exact solution, while the same solver found exact solutions for all $40$ solvable $k=4$ structures it was given.
+
+\section*{Acknowledgments}
+
+The search for this argument and the computations of Section~\ref{sec:comp} were carried out with the assistance of an AI system (Claude, by Anthropic). The author takes full responsibility for the content.
+
+% ---------------- References ----------------
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\begin{thebibliography}{10}
+
+\bibitem{B01}
+L. W. Berman: A characterization of astral $(n_4)$ configurations, Discrete Comput. Geom. 26 (2001), no.~4, 603--612. \doi{10.1007/s00454-001-0041-z}
+
+\bibitem{B04}
+L. W. Berman: Even astral configurations, Electron. J. Combin. 11 (2004), no.~1, Paper R37. \doi{10.37236/1790}
+
+\bibitem{B06}
+L. W. Berman: Some results on odd astral configurations, Electron. J. Combin. 13 (2006), no.~1, Paper R27. \doi{10.37236/1053}
+
+\bibitem{BB08}
+L. W. Berman, J. Bokowski: Linear astral $(n_5)$ configurations with dihedral symmetry, European J. Combin. 29 (2008), no.~8, 1831--1842. \doi{10.1016/j.ejc.2008.01.018}
+
+\bibitem{BN10}
+L. W. Berman, L. Ng: Constructing $5$-configurations with chiral symmetry, Electron. J. Combin. 17 (2010), no.~1, Paper R2. \doi{10.37236/274}
+
+\bibitem{BF13}
+L. W. Berman, J. R. Faudree: Highly incident configurations with chiral symmetry, Discrete Comput. Geom. 49 (2013), no.~3, 671--694. \doi{10.1007/s00454-013-9494-0}
+
+\bibitem{BDFPZ20}
+L. W. Berman, P. DeOrsey, J. R. Faudree, T. Pisanski, A. \v{Z}itnik: Chiral astral realizations of cyclic $3$-configurations, Discrete Comput. Geom. 64 (2020), no.~2, 542--565. \doi{10.1007/s00454-020-00203-1}
+
+\bibitem{BGP22}
+L. W. Berman, G. G\'evay, T. Pisanski: New bounds on the existence of $(n_5)$ and $(n_6)$ configurations: the Gr\"unbaum calculus revisited, J. Geom. 113 (2022), no.~3, Paper 48. \doi{10.1007/s00022-022-00660-4}
+
+\bibitem{Gr09}
+B. Gr\"unbaum: Configurations of Points and Lines, Graduate Studies in Mathematics 103, American Mathematical Society, Providence, RI, 2009. \doi{10.1090/gsm/103}
+
+\bibitem{Lu26}
+W. Lu: Symmetric, rational and infinitely many $(23_4)$ configurations, and the end of the existence problem for geometric $(n_4)$ configurations, preprint, arXiv:2610.14099 (2026).
+
+\bibitem{PS13}
+T. Pisanski, B. Servatius: Configurations from a Graphical Viewpoint, Birkh\"auser Advanced Texts Basler Lehrb\"ucher, Birkh\"auser, Boston, 2013. \doi{10.1007/978-0-8176-8364-1}
+
+\end{thebibliography}
+
+\end{document}

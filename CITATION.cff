@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: article
+title: "Tangents at roots of unity and the nonexistence of chiral astral k-configurations for every odd k ≥ 5, settling the cyclic case of Grünbaum's conjecture on astral 5-configurations"
+authors:
+  - family-names: Rizvi
+    given-names: Syed Hamzah
+date-released: 2026-12-26
+license: CC-BY-4.0
+keywords:
+  - "Grünbaum's conjecture"
+  - geometric configurations
+  - astral configurations
+  - chiral symmetry
+  - roots of unity
+abstract: >-
+  We prove that no geometric (n_k) configuration with odd k at least 5 admits
+  a group of rotations having only (k+1)/2 orbits on the points and on the
+  lines. In particular there are no chiral astral k-configurations for any odd
+  k at least 5, so Grünbaum's conjecture holds for every astral 5-configuration
+  with cyclic symmetry, and any astral 5-configuration must have dihedral
+  symmetry and at least 121 points.
