@@ -32,10 +32,6 @@ Astral 3- and 4-configurations exist in abundance, as in the left figure above. 
 
 ## How the proof works
 
-<div align="center">
-<img src="figures/proof_overview.png" alt="Four-step proof overview: set up, incidence pattern, key lemma, contradiction." width="900">
-</div>
-
 Put the centre of rotation at the origin of the complex plane. A point of one orbit lies on a line of another exactly when a single complex number *z* lies on a tangent of the unit circle at an *m*-th root of unity. The right half of the top figure shows the key observation: when the direction of *z* is a multiple of π/*m*, one such tangency always forces a second one, unless *z* lies on the unit circle. This pins down the size of every *z*, and a rank-one identity among them then gives a contradiction. The whole argument is elementary and fits in a few pages.
 
 ## Computational evidence
