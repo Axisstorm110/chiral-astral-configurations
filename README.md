@@ -7,7 +7,7 @@
 *Syed Hamzah Rizvi · 2026*
 
 [![Paper](https://img.shields.io/badge/paper-PDF-B31B1B?style=flat-square)](paper/chiral_astral.pdf)
-[![Status](https://img.shields.io/badge/status-preprint-orange?style=flat-square)](#status)
+[![Status](https://img.shields.io/badge/status-submitted%20for%20publication-orange?style=flat-square)](#status)
 [![Python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](code/chiral_astral_search.py)
 [![Paper license](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey?style=flat-square)](LICENSE)
 [![Code license](https://img.shields.io/badge/code-MIT-green?style=flat-square)](LICENSE)
@@ -73,7 +73,7 @@ python3 chiral_astral_search.py control --mmin 5 --mmax 30  # k = 4 control
 
 ## Status
 
-This is a preprint and has not yet been peer reviewed.
+Submitted for publication (December 2026). This preprint has not yet been peer reviewed; the repository will be updated with the journal reference if the paper is accepted.
 
 ## Disclosure
 
